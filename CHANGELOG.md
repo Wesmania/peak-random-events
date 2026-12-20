@@ -62,3 +62,8 @@ Release
 
 * Rudimentary config file.
 * Fix bounce direction.
+
+## V0.1.14
+
+* Bug fixes.
+* Make events repeat a bit less.
