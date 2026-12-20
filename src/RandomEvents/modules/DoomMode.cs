@@ -1,10 +1,6 @@
-using System;
 using System.Collections;
-using System.Threading.Tasks;
 using HarmonyLib;
 using Newtonsoft.Json.Linq;
-using Photon.Voice.Unity.Demos;
-using Photon.Voice.Unity.Demos.DemoVoiceUI;
 using UnityEngine;
 using UnityEngine.Networking;
 

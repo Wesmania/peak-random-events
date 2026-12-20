@@ -57,8 +57,8 @@ public class SharedDamagePatch
     }
 
     [HarmonyPrefix]
-    [HarmonyPatch("AddStatus", typeof(CharacterAfflictions.STATUSTYPE), typeof(float), typeof(bool), typeof(bool), typeof(bool))]
-    public static void AddStatusPrefix(CharacterAfflictions __instance, ref CharacterAfflictions.STATUSTYPE statusType, ref float amount, bool fromRPC, ref bool playEffects, bool notify)
+    [HarmonyPatch("AddStatus", typeof(CharacterAfflictions.STATUSTYPE), typeof(float), typeof(bool), typeof(bool), typeof(bool), typeof(bool), typeof(bool))]
+    public static void AddStatusPrefix(CharacterAfflictions __instance, ref CharacterAfflictions.STATUSTYPE statusType, ref float amount, bool fromRPC, ref bool playEffects, bool notify, bool ignoreInvincibility, bool ignoreSkeleton)
     {
         if (!enabled) return;
         if (!statusType.isCursable()) return;

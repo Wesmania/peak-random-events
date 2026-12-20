@@ -13,15 +13,10 @@ public class CharacterLandPatch
 {
     public static bool enabled = false;
     private static bool nested = false;
-    private static void Postfix(CharacterMovement __instance, CharacterMovement.PlayerGroundSample bestSample)
-    {
-        if (!enabled) return;
-        if (nested) return;
+    public static bool called_land = false;
 
+    public static void DoBounce(CharacterMovement __instance) {
         var c = __instance.character;
-        if (c.data.sinceGrounded <= 0.5f) return;
-
-        nested = true;
 
         float num = 5000f;
         if ((bool)c.data.currentItem && c.data.currentItem.TryGetComponent<Parasol>(out var component) && component.isOpen)
@@ -36,10 +31,44 @@ public class CharacterLandPatch
 
         c.AddStamina(0.2f);
 
-        var planeNormal = bestSample.normal;
+        var planeNormal = __instance.character.data.groundNormal;
         SmoothBounce b = __instance.GetComponent<SmoothBounce>() ?? __instance.gameObject.AddComponent<SmoothBounce>();
         b.StartCoroutine(b.BounceRoutine(num, c, planeNormal));
+    }
+    private static void Postfix(CharacterMovement __instance)
+    {
+        if (!enabled) return;
+        if (nested) return;
+
+        var c = __instance.character;
+        if (c.data.sinceGrounded <= 0.5f) return;
+
+        nested = true;
+        if (CharacterLandPatch2.in_ground_checks)
+        {
+            called_land = true;
+        }
         nested = false;
+    }
+}
+
+[HarmonyPatch(typeof(CharacterMovement), "EvaluateGroundChecks")]
+public class CharacterLandPatch2
+{
+    public static bool in_ground_checks = false;
+    private static void Prefix(CharacterMovement __instance)
+    {
+        in_ground_checks = true;
+    }
+    private static void Postfix(CharacterMovement __instance)
+    {
+        // Have to run bounce here, ground normal is updated after land function is called
+        in_ground_checks = false;
+        if (CharacterLandPatch.called_land)
+        {
+            CharacterLandPatch.DoBounce(__instance);
+        }
+        CharacterLandPatch.called_land = false;
     }
 }
 

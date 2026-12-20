@@ -50,10 +50,9 @@ public enum AllEvents
     MEGABOOST = 13,
     NON_AMBITURNER = 14,
     GRAB_PINGS = 15,
-    BEES = 16,
-    HEAVY_DUTY = 17,
-    HUGS = 18,
-    PLAYER_ROPE = 19,
+    HEAVY_DUTY = 16,
+    HUGS = 17,
+    PLAYER_ROPE = 18,
 };
 
 public static class BiomeConv
@@ -118,7 +117,6 @@ public interface IEvent
         { AllEvents.MEGABOOST, MegaboostEvent.factory() },
         { AllEvents.NON_AMBITURNER, NonAmbiturnerEvent.factory() },
         { AllEvents.GRAB_PINGS, GrabPingsEvent.factory() },
-        { AllEvents.BEES, BeesEvent.factory() },
         { AllEvents.HEAVY_DUTY, HeavyDutyEvent.factory() },
         { AllEvents.HUGS, HugsEvent.factory() },
         { AllEvents.PLAYER_ROPE, PlayerRopeEvent.factory() },
