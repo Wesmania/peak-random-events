@@ -53,6 +53,7 @@ public enum AllEvents
     HEAVY_DUTY = 16,
     HUGS = 17,
     PLAYER_ROPE = 18,
+    COCKATRICE = 19,
 };
 
 public static class BiomeConv
@@ -120,6 +121,7 @@ public interface IEvent
         { AllEvents.HEAVY_DUTY, HeavyDutyEvent.factory() },
         { AllEvents.HUGS, HugsEvent.factory() },
         { AllEvents.PLAYER_ROPE, PlayerRopeEvent.factory() },
+        { AllEvents.COCKATRICE, CockatriceEvent.factory() },
     };
 }
 public struct EnableMessage
@@ -169,7 +171,7 @@ public class PickEvents
     // For testing events
     private AllEvents? OverrideEvent()
     {
-        return null;
+        return AllEvents.COCKATRICE;
     }
     public String? PickNewEvents(bool is_first, OurBiome biome, int event_count)
     {

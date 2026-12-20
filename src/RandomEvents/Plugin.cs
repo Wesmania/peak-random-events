@@ -16,6 +16,7 @@ public static class GlobalBehaviours
     public static DoomMusic? doom_music;
     public static LateEventCaller? late_events;
     public static RamadanDelay? ramadan;
+    public static CockatriceChecks? cockatrice_checks;
 
     [HarmonyPostfix]
     [HarmonyPatch("Start")]
@@ -30,6 +31,7 @@ public static class GlobalBehaviours
         doom_music = coro.AddComponent<DoomMusic>();
         late_events = coro.AddComponent<LateEventCaller>();
         ramadan = coro.AddComponent<RamadanDelay>();
+        cockatrice_checks = coro.AddComponent<CockatriceChecks>();
     }
 }
 

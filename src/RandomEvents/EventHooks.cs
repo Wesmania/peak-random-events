@@ -9,12 +9,16 @@ namespace RandomEvents;
 static class Stuff
 {
     static string? new_events;
+    static float last = 0.0f;
     public static void NewEvents(bool is_first, OurBiome biome)
     {
         if (!Messages.IsMaster())
         {
             return;
         }
+        // Sanity-check time, we get duplicated events sometimes
+        if (Time.time - last < 5.0f) return;
+        last = Time.time;
         new_events = Plugin.pick_events.PickNewEvents(is_first, biome, Plugin.config!.EventCount.Value);
 
         if (new_events != null)

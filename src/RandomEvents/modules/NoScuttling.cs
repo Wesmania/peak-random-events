@@ -28,7 +28,10 @@ public class CharacterClimbingPatch
             }
 
             a = Mathf.Max(a, 0.1f);
-            i.character.UseStamina(0.15f * a);
+            if (i.character.data.sinceGrabFriend > 0.5f)
+            {
+                i.character.UseStamina(0.15f * a);
+            }
             if (i.character.OutOfStamina())
             {
                 num += (0f - a) * i.outOfStamAttachSlide;
@@ -41,6 +44,15 @@ public class CharacterClimbingPatch
         }
 
         i.character.OutOfStamina();
+
+        i.playerSlide = new Vector2(i.playerSlide.x, num);
+        if (num < 0f && i.character.data.outOfStaminaClimbingFor < i.maxOutOfStamClimbTimeOnStartClimb)
+        {
+            i.character.data.outOfStaminaClimbingFor *= 0.5f;
+            i.character.data.outOfStaminaClimbingFor += num * (0f - i.newSlideToOutOfStamClimbTimeFactor);
+            i.character.data.outOfStaminaClimbingFor = Mathf.Clamp(i.character.data.outOfStaminaClimbingFor, 0f, i.maxOutOfStamClimbTimeOnStartClimb);
+        }
+
         i.playerSlide = new Vector2(i.playerSlide.x, num);
         i.character.data.climbPos = climbPos;
         i.character.data.climbNormal = climbNormal;
