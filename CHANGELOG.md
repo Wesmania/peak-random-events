@@ -67,3 +67,8 @@ Release
 
 * Bug fixes.
 * Make events repeat a bit less.
+
+## V0.2.0
+
+* Update mod for new PEAK.
+* One new event.

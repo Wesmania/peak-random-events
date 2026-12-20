@@ -71,7 +71,7 @@ class ShowPluginInfo
     static public void Show() {
         SoulmateTextPatch.setter?.ShowCard([new NiceText{
             c = Color.white,
-            s = "Random events version 0.1.14 loaded.",
+            s = "Random events version 0.2.0 loaded. Press F3 ingame to see events.",
         }], 10);
     }
 }

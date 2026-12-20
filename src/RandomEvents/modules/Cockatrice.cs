@@ -142,7 +142,7 @@ public class CockatriceEvent : IEvent
         FabricSoftenerItem.GiveEveryoneFabricSoftener();
         eintf.AddEnableLine(new NiceText
         {
-            s = "All players are half-cockatrices.",
+            s = "All scouts are half-cockatrices.",
             c = Color.red,
         });
         eintf.AddEnableLine(new NiceText
