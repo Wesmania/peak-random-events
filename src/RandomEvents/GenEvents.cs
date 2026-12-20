@@ -171,7 +171,7 @@ public class PickEvents
     // For testing events
     private AllEvents? OverrideEvent()
     {
-        return AllEvents.COCKATRICE;
+        return null;
     }
     public String? PickNewEvents(bool is_first, OurBiome biome, int event_count)
     {

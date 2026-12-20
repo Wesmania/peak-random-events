@@ -72,3 +72,7 @@ Release
 
 * Update mod for new PEAK.
 * One new event.
+
+## V0.2.1
+
+* Fix up debug stuff.
