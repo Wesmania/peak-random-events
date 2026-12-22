@@ -24,6 +24,8 @@ public enum OurBiome
     Caldera = 5,
     Kiln = 6,
     Peak = 7,
+    Gloom = 8,
+    Fortress = 9,
 }
 
 public struct IEventFactory
@@ -55,6 +57,7 @@ public enum AllEvents
     PLAYER_ROPE = 18,
     COCKATRICE = 19,
     SUPER_WARP_SHROOM = 20,
+    ANTIGRAV = 21,
 };
 
 public static class BiomeConv
@@ -64,11 +67,13 @@ public static class BiomeConv
         switch (s)
         {
             case Segment.Caldera:
+		if (b == Biome.BiomeType.Swamp) return OurBiome.Gloom;
                 return OurBiome.Caldera;
             case Segment.TheKiln:
+		if (b == Biome.BiomeType.Temple) return OurBiome.Fortress;
                 return OurBiome.Kiln;
             case Segment.Peak:
-                return OurBiome.Peak;
+		return OurBiome.Peak;
             case Segment.Tropics:
                 if (b == Biome.BiomeType.Roots) return OurBiome.Roots;
                 else return OurBiome.Tropics;
@@ -124,6 +129,7 @@ public interface IEvent
         { AllEvents.PLAYER_ROPE, PlayerRopeEvent.factory() },
         { AllEvents.COCKATRICE, CockatriceEvent.factory() },
         { AllEvents.SUPER_WARP_SHROOM, SuperWarpShroomEvent.factory() },
+        { AllEvents.ANTIGRAV, AntigravEvent.factory() },
     };
 }
 public struct EnableMessage

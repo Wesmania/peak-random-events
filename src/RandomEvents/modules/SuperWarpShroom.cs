@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using HarmonyLib;
@@ -126,5 +127,12 @@ public class SuperWarpShroomEvent : IEvent
             New = _ => new SuperWarpShroomEvent(),
             FromJson = _ => new SuperWarpShroomEvent(),
         };
+    }
+    public HashSet<AllEvents> ExcludeEvents()
+    {
+        return
+        [
+            AllEvents.SUPER_RESCUE_HOOKS
+        ];
     }
 }
