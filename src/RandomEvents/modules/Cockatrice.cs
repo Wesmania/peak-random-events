@@ -67,11 +67,8 @@ public class CockatriceChecks : MonoBehaviour
 
 public class FabricSoftenerItem
 {
-    // TODO figure out to to make sports drink have 3 uses
-    private static string name = "Cure-All";
-    private static ushort id = 24;
-    //private static string name = "Sports Drink";
-    //private static ushort id = 71;
+    private static string name = "Sports Drink";
+    private static ushort id = 71;
 
     public static void GiveEveryoneFabricSoftener()
     {
@@ -80,7 +77,7 @@ public class FabricSoftenerItem
             var p = player.player;
             ItemInstanceData d = new(Guid.NewGuid());
 
-            // Infinite uses
+            // Infinite uses, nope! doesn't work
             var k = d.RegisterNewEntry<OptionableIntItemData>(DataEntryKey.ItemUses);
             k.HasData = true;
             k.Value = 3;
@@ -96,7 +93,7 @@ public class FabricSoftenerItemApply
         var name = __instance.GetItemName();
         if (name == "Fabric softener")
         {
-            Character.localCharacter.refs.afflictions.SubtractStatus(CharacterAfflictions.STATUSTYPE.Petrify, 0.25f);
+            Character.localCharacter.refs.afflictions.SubtractStatus(CharacterAfflictions.STATUSTYPE.Petrify, 0.50f);
         }
     }
 }

@@ -54,6 +54,7 @@ public enum AllEvents
     HUGS = 17,
     PLAYER_ROPE = 18,
     COCKATRICE = 19,
+    SUPER_WARP_SHROOM = 20,
 };
 
 public static class BiomeConv
@@ -122,6 +123,7 @@ public interface IEvent
         { AllEvents.HUGS, HugsEvent.factory() },
         { AllEvents.PLAYER_ROPE, PlayerRopeEvent.factory() },
         { AllEvents.COCKATRICE, CockatriceEvent.factory() },
+        { AllEvents.SUPER_WARP_SHROOM, SuperWarpShroomEvent.factory() },
     };
 }
 public struct EnableMessage

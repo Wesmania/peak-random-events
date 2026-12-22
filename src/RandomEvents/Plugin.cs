@@ -17,6 +17,7 @@ public static class GlobalBehaviours
     public static LateEventCaller? late_events;
     public static RamadanDelay? ramadan;
     public static CockatriceChecks? cockatrice_checks;
+    public static GiveWarpShroom? give_warp_shroom;
 
     [HarmonyPostfix]
     [HarmonyPatch("Start")]
@@ -32,6 +33,7 @@ public static class GlobalBehaviours
         late_events = coro.AddComponent<LateEventCaller>();
         ramadan = coro.AddComponent<RamadanDelay>();
         cockatrice_checks = coro.AddComponent<CockatriceChecks>();
+        give_warp_shroom = coro.AddComponent<GiveWarpShroom>();
     }
 }
 
